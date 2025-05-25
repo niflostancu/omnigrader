@@ -25,7 +25,7 @@ function interactive_help() {
     local -A cmds=()
     local scmds=()
     for i in "${!INTERACTIVE_COMMANDS[@]}"; do
-        if [[ "${INTERACTIVE_COMMANDS[$i]}" != '!'* ]]; then
+        if ! [[ "${INTERACTIVE_COMMANDS[$i]}" =~ ^[!*] ]]; then
             [[ -v "$cmds[$i]" ]] || cmds[$i]=$i
         fi
     done
@@ -48,6 +48,9 @@ function interactive_cmd_process() {
             target="${INTERACTIVE_COMMANDS[${target:1}]}"
         fi
         $target "$@"
+    elif [[ -v "INTERACTIVE_COMMANDS[*]" ]]; then
+        local target="${INTERACTIVE_COMMANDS[$cmd]}"
+        $target "$cmd" "$@"
     else
         echo "Invalid command: '$cmd'!" >&2
     fi
