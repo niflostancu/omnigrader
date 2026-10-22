@@ -1,0 +1,14 @@
+{
+    "name": "grading-helpers",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "postCreateCommand": "make",
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python"
+            }
+        }
+    }
+}
