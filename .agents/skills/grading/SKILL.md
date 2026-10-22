@@ -105,9 +105,11 @@ Check the config's `columnPatterns` / `get_metadata` before set mode.
    you don't ask for; `examen` etc. are unrelated.
 7. **Service-account auth** is configured in each course config — no interactive
    re-auth. Token path: `~/.cache/.gsheets-token.json`.
-8. **Cache files are per-course via the config's `cache:` key** (EP: `.cache-ep.json`,
-   ISC: `.cache.json`) and are relative to cwd. Don't grep the wrong one, and keep
-   using each course's own config so its own cache is refreshed.
+8. **Cache files are per-course via the config's `cache:` key** (e.g.: 
+   `.cache-<course>.json`,) and live **next to the config file** (e.g. inside
+   `grading_tmp/`) — both `gsheet-tool.py` CLI and `mark_attendance.py`
+   pin the cache to the config dir. Don't grep the wrong one, and keep using each
+   course's own config so its own cache is refreshed.
 9. **Catalog shapes differ per course.** EP: no `asistent` column, no group data
    filled in (matcher treats empty catalog groups as neutral — don't "fix" it by
    lowering the threshold), email-style usernames, group codes like `342C3`

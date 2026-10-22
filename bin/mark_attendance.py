@@ -102,9 +102,13 @@ def main():
     args = ap.parse_args()
 
     tool = load_tool()
-    with open(os.path.expanduser(args.config)) as f:
+    cfg_path = os.path.expanduser(args.config)
+    with open(cfg_path) as f:
         config = __import__("yaml").safe_load(f)
     sheetsCfg = config["google_sheets"]
+    # pin cache next to the config file (same as gsheet-tool.py CLI)
+    cfg_dir = os.path.dirname(os.path.abspath(cfg_path))
+    sheetsCfg["cache"] = os.path.join(cfg_dir, sheetsCfg.get("cache", ".cache.json"))
     data = tool.fetch_data(sheetsCfg, tool.auth_credentials(config["google_auth"]))
 
     if not (args.set or (args.lab and args.value)):
