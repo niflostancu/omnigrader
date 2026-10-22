@@ -1,3 +1,6 @@
 .venv
 grading-config.yaml
+__pycache__/
+tmp/
+grading_tmp/
 

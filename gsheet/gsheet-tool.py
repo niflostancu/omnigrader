@@ -18,8 +18,8 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
+
 CONFIG_FILE = "grading-config.yaml"
-CACHE_FILE = ".index.csv"
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
 
 
@@ -262,10 +262,13 @@ if __name__ == "__main__":
     else:
         creds = None
         config = None
-        with open(os.path.expanduser(args.config), "r") as f:
+        cfg_path = os.path.expanduser(args.config)
+        with open(cfg_path, "r") as f:
             config = yaml.safe_load(f)
         creds = auth_credentials(config.get("google_auth", {}))
         sheetsCfg = config.get("google_sheets", {})
+        cfg_dir = os.path.dirname(os.path.abspath(cfg_path))
+        sheetsCfg["cache"] = os.path.join(cfg_dir, sheetsCfg.get("cache", ".cache.json"))
         if args.command == "auth":
             print("Authentication successful (token saved)!")
         elif args.command == "fetch_data":
