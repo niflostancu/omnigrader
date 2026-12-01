@@ -19,7 +19,7 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
 
-CONFIG_FILE = "grading-config.yaml"
+CONFIG_FILE = os.environ.get("GRADING_CONFIG", "grading-config.yaml")
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
 
 
